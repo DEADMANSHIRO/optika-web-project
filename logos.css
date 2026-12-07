@@ -1,0 +1,156 @@
+/* Отдельный слой оформления ярлыков. Подключается после style.css. */
+.app-dock {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: clamp(8px, 1.7vw, 24px);
+  width: 100%;
+}
+
+.app-link {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  padding: 9px 5px 8px;
+  border: 1px solid rgba(46, 190, 233, 0.6);
+  border-radius: 12px;
+  background: rgba(2, 12, 37, 0.38);
+  color: #eaf5ff;
+  text-decoration: none;
+  transition: border-color 180ms ease, background 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.logo-art {
+  position: relative;
+  display: block;
+  width: clamp(58px, 6.1vw, 82px);
+  aspect-ratio: 1 / 0.9;
+  flex: 0 0 auto;
+}
+
+.logo-art img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: opacity 180ms ease, transform 220ms ease;
+}
+
+.logo-static {
+  opacity: 1;
+}
+
+.logo-hover {
+  opacity: 0;
+  transform: scale(0.94);
+}
+
+.logo-label {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  color: rgba(220, 238, 250, 0.86);
+  font-size: clamp(10px, 1vw, 12px);
+  line-height: 1.2;
+  text-align: center;
+}
+
+.app-link:hover,
+.app-link:focus-visible {
+  border-color: rgba(99, 231, 255, 0.98);
+  background: rgba(5, 25, 61, 0.72);
+  box-shadow: 0 0 18px rgba(42, 206, 247, 0.22), inset 0 0 14px rgba(49, 193, 237, 0.08);
+  transform: translateY(-4px);
+  outline: none;
+}
+
+.app-link:hover .logo-static,
+.app-link:focus-visible .logo-static {
+  opacity: 0;
+  transform: scale(0.94);
+}
+
+.app-link:hover .logo-hover,
+.app-link:focus-visible .logo-hover {
+  opacity: 1;
+  transform: scale(1.08);
+}
+
+.app-link:hover .logo-label,
+.app-link:focus-visible .logo-label {
+  color: #ffffff;
+  text-shadow: 0 0 9px rgba(67, 218, 255, 0.5);
+}
+
+.logo-gallery-page {
+  min-height: 100vh;
+  padding: clamp(24px, 5vw, 56px);
+  background:
+    radial-gradient(ellipse at 18% 0%, rgba(17, 119, 177, 0.28), transparent 38%),
+    linear-gradient(145deg, #03091f 0%, #061b3a 55%, #090b29 100%);
+  color: #edf5ff;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.logo-gallery-page h1 {
+  margin: 0 0 9px;
+  color: #51d9f5;
+  font-size: clamp(25px, 4vw, 36px);
+  font-weight: 500;
+}
+
+.logo-gallery-page > p {
+  margin: 0 0 30px;
+  color: #a9bed5;
+  font-size: 14px;
+}
+
+.logo-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 18px;
+  max-width: 1100px;
+}
+
+.logo-gallery .app-link {
+  min-height: 145px;
+  padding: 16px 10px 12px;
+  background: rgba(2, 12, 37, 0.5);
+}
+
+.logo-gallery .logo-art {
+  width: 100px;
+  aspect-ratio: 1 / 0.9;
+}
+
+.logo-gallery .logo-label {
+  font-size: 13px;
+}
+
+@media (max-width: 760px) {
+  .app-dock {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .app-link {
+    min-height: 112px;
+  }
+
+  .logo-art {
+    width: 68px;
+  }
+}
+
+@media (max-width: 420px) {
+  .app-dock {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
